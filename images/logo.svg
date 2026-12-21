@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 140" width="520" height="140">
+  <rect x="4" y="10" width="120" height="120" rx="24" fill="#0B1F4B"/>
+  <path d="M30 108 L64 32 L98 108 M44 82 H84" stroke="#F5B800" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="142" y="78" font-family="Montserrat, Arial, sans-serif" font-size="50" font-weight="800" fill="#0B1F4B">AWAN <tspan fill="#F5B800">TRADERS</tspan></text>
+  <text x="144" y="112" font-family="Montserrat, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="2" fill="#0B1F4B">Advertise • Activate • Promote</text>
+</svg>
