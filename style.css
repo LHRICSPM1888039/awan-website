@@ -151,6 +151,8 @@ button { cursor: pointer; }
 .tagline-list { margin-top: 1.8rem; }
 .tagline-list div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--line); }
 .tagline-list dt { font-family: var(--head-font); font-weight: 800; color: var(--navy); }
+.section-navy .tagline-list div { border-color: var(--glass-line); }
+.section-navy .tagline-list dt { color: var(--gold-light); }
 
 /* Services: glass cards */
 .badge { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 16px; background: var(--gold); color: var(--navy-deep); }
