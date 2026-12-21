@@ -139,12 +139,6 @@ markSlide();
 markPause();
 queueSlide();
 
-/* Client names: repeat the list so the loop has no gap */
-const marquee = document.getElementById('marquee');
-const marqueeCopy = marquee.querySelector('ul').cloneNode(true);
-marqueeCopy.setAttribute('aria-hidden', 'true');
-marquee.append(marqueeCopy);
-
 /* Reviews slider */
 const track = document.getElementById('review-track');
 function moveReview(by) {
@@ -155,6 +149,17 @@ function moveReview(by) {
 }
 document.getElementById('rev-prev').addEventListener('click', () => moveReview(-1));
 document.getElementById('rev-next').addEventListener('click', () => moveReview(1));
+
+/* Phones: hide the floating WhatsApp button while a section with its own one is on screen */
+if ('IntersectionObserver' in window) {
+  const waFloat = document.querySelector('.wa-float');
+  const onScreen = new Set();
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => onScreen[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+    waFloat.classList.toggle('away', onScreen.size > 0);
+  }, { rootMargin: '-25% 0px 0px 0px' });
+  document.querySelectorAll('#top, #contact').forEach((el) => watcher.observe(el));
+}
 
 /* Quote form: opens WhatsApp with the details filled in */
 const quote = document.getElementById('quote');
@@ -191,7 +196,7 @@ if (!calm && 'IntersectionObserver' in window) {
     els.forEach((el) => seen.observe(el));
   };
 
-  const risers = [...document.querySelectorAll('.stats li, .section h2, .section .lead, .split > *, .filters, .service, .gallery li, .marquee, .clients li, .points li, .why li, .review-track, .contact > *')]
+  const risers = [...document.querySelectorAll('.stats li, .section h2, .section .lead, .split > *, .filters, .service, .gallery li, .clients li, .points li, .why li, .review-track, .contact > *')]
     .filter((el) => !el.parentElement.closest('.split > *, .contact > *'));
   risers.forEach((el) => {
     el.classList.add('reveal');

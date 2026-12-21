@@ -18,10 +18,12 @@
   <meta property="og:image" content="images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="AWAN Traders logo beside a glowing Pizza Hut sign at night">
+  <meta property="og:image:alt" content="AWAN Traders logo beside a glowing Whip café sign at night">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 10 120 120'%3E%3Crect x='4' y='10' width='120' height='120' rx='24' fill='%230B1F4B'/%3E%3Cpath d='M30 108L64 32L98 108M44 82H84' stroke='%23F5B800' stroke-width='12' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +36,7 @@
     "name": "AWAN Traders",
     "slogan": "Advertise • Activate • Promote",
     "telephone": "+92-313-4093900",
-    "areaServed": "Pakistan",
+    "areaServed": ["Lahore", "Punjab"],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "2nd Floor, Office No. 2, Usman Center, Royal Park",
@@ -95,8 +97,8 @@
   <section class="hero" id="top">
     <!-- Slideshow. The first photo loads at once; the others load just before they are shown. -->
     <div class="slides" id="slides">
-      <div class="slide on" data-caption="Pizza Hut, illuminated restaurant sign">
-        <img src="images/hero/3d-sign-pizza-hut-night-1600.webp" srcset="images/hero/3d-sign-pizza-hut-night-800.webp 800w, images/hero/3d-sign-pizza-hut-night-1600.webp 1600w" sizes="(max-width: 900px) 120vw, 85vw" width="1600" height="1200" style="object-position:45% 40%" fetchpriority="high" alt="Pizza Hut sign with glowing red roof logo at night">
+      <div class="slide on" data-caption="Whip café, halo-lit shopfront sign">
+        <img src="images/hero/3d-sign-whip-cafe-1600.webp" srcset="images/hero/3d-sign-whip-cafe-800.webp 800w, images/hero/3d-sign-whip-cafe-1600.webp 1600w" sizes="(max-width: 900px) 200vw, 140vw" width="1600" height="720" style="object-position:0 40%" fetchpriority="high" alt="Halo-lit Whip Specialty Coffee and Matcha sign at night">
       </div>
       <div class="slide" data-caption="NIT, lit entrance letters">
         <img data-src="images/hero/3d-sign-nit-night-1600.webp" data-srcset="images/hero/3d-sign-nit-night-800.webp 800w, images/hero/3d-sign-nit-night-1600.webp 1600w" sizes="(max-width: 900px) 120vw, 85vw" width="1600" height="1200" style="object-position:70% 40%" alt="Lit National Institute of Technology letters over a campus gate at night">
@@ -115,7 +117,7 @@
         <h1>
           <span class="w">Sign</span> <span class="w">boards,</span> <span class="w">lighting</span> <span class="w">and</span> <span class="w">print</span> <span class="w">that</span> <span class="w gold">get</span> <span class="w gold">you</span> <span class="w gold">noticed</span>
         </h1>
-        <p class="lead">We make and install 3D and backlit signs, Barrisol ceilings, flex and vinyl for shops, cafés, offices and institutions in Lahore and all over Pakistan.</p>
+        <p class="lead">We make and install 3D and backlit signs, Barrisol ceilings, flex and vinyl for shops, cafés, offices and institutions all over Lahore and Punjab.</p>
         <div class="actions">
           <a class="btn btn-gold btn-glow" href="https://wa.me/923134093900?text=Hello%20AWAN%20Traders%2C%20I%20would%20like%20a%20quote." target="_blank" rel="noopener">
             <svg class="icon" aria-hidden="true"><use href="#whatsapp"/></svg>Get Free Quote on WhatsApp
@@ -125,7 +127,7 @@
         <div class="slide-controls" id="slide-controls">
           <button class="slide-pause" type="button" aria-label="Pause slideshow"></button>
           <div class="dots" role="group" aria-label="Choose a hero photo"></div>
-          <p class="slide-caption" id="slide-caption">Pizza Hut, illuminated restaurant sign</p>
+          <p class="slide-caption" id="slide-caption">Whip café, halo-lit shopfront sign</p>
         </div>
       </div>
     </div>
@@ -232,7 +234,7 @@
         <button type="button" data-filter="backlit" aria-pressed="false">Backlit</button>
         <button type="button" data-filter="barrisol" aria-pressed="false">Barrisol</button>
         <button type="button" data-filter="print" aria-pressed="false">Flex and vinyl</button>
-        <button type="button" data-filter="signage" aria-pressed="false">Signage</button>
+        <button type="button" data-filter="signage" aria-pressed="false">Indoor signage</button>
       </div>
       <p class="sr-only" id="filter-status" role="status"></p>
 
@@ -262,8 +264,7 @@
         <li data-cat="3d"><button type="button"><img loading="lazy" src="images/thumbs/3d-sign-circulation-desk.webp" data-full="images/3d-sign-circulation-desk.jpg" style="object-position:50% 42%" alt="Halo-lit Circulation Desk letters on a wooden library counter"><span>Library circulation desk</span></button></li>
         <li data-cat="barrisol"><button type="button"><img loading="lazy" src="images/thumbs/barrisol-square-lights.webp" data-full="images/barrisol-square-lights.jpg" style="object-position:50% 8%" alt="Rounded square light frames on a dark ceiling"><span>Square light frames</span></button></li>
         <li data-cat="backlit"><button type="button"><img loading="lazy" src="images/thumbs/backlit-wall-logo-red.webp" data-full="images/backlit-wall-logo-red.jpg" alt="Red block wall feature with small lit logos and the words Good to go"><span>Red block feature wall</span></button></li>
-        <!-- File is named 3d-sign-pizza-hut-building, but the photo shows ceiling light panels. -->
-        <li data-cat="barrisol"><button type="button"><img loading="lazy" src="images/thumbs/3d-sign-pizza-hut-building.webp" data-full="images/3d-sign-pizza-hut-building.jpg" alt="Two long ceiling light panels above wooden display stands"><span>Long ceiling panels</span></button></li>
+        <li data-cat="barrisol"><button type="button"><img loading="lazy" src="images/thumbs/barrisol-ceiling-panels.webp" data-full="images/barrisol-ceiling-panels.jpg" alt="Two long ceiling light panels above wooden display stands"><span>Long ceiling panels</span></button></li>
         <li data-cat="print"><button type="button"><img loading="lazy" src="images/thumbs/vinyl-glass-graphics.webp" data-full="images/vinyl-glass-graphics.jpg" style="object-position:30% 75%" alt="Feed good times lettering on a freestanding glass panel"><span>Glass panel lettering</span></button></li>
         <li data-cat="barrisol"><button type="button"><img loading="lazy" src="images/thumbs/barrisol-round-ceiling.webp" data-full="images/barrisol-round-ceiling.jpg" alt="Round glowing ceiling panel in a room with tall windows"><span>Round ceiling panel</span></button></li>
         <li data-cat="3d"><button type="button"><img loading="lazy" src="images/thumbs/3d-sign-shakir-sons-night.webp" data-full="images/3d-sign-shakir-sons-night.jpg" style="object-position:12% 50%" alt="Blue lit Shakir Sons letters on a shopfront at night"><span>Shakir Sons shopfront</span></button></li>
@@ -276,10 +277,8 @@
   <section class="section section-navy" id="clients">
     <div class="wrap">
       <h2>Clients we’ve worked with</h2>
-    </div>
-    <!-- Add or remove names here. script.js repeats the list to make the loop endless. -->
-    <div class="marquee" id="marquee">
-      <ul>
+      <!-- One <li> per client. Add or remove names here. -->
+      <ul class="clients">
         <li>Pizza Hut</li>
         <li>NIT</li>
         <li>Punjab Bar Council</li>
@@ -288,14 +287,6 @@
         <li>Crypthon Technologies</li>
         <li>Shakir Sons</li>
         <li>Hubb</li>
-      </ul>
-    </div>
-    <div class="wrap">
-      <ul class="clients">
-        <li><img loading="lazy" src="images/thumbs/3d-sign-pizza-hut-night.webp" style="object-position:60% 45%" alt="Red and white Pizza Hut sign lit up at night"><div><h3>Pizza Hut</h3><p>Illuminated restaurant sign</p></div></li>
-        <li><img loading="lazy" src="images/thumbs/3d-sign-nit-night.webp" style="object-position:55% 40%" alt="White lit NIT letters on a campus gate"><div><h3>NIT</h3><p>Entrance letters and lift wrap</p></div></li>
-        <li><img loading="lazy" src="images/thumbs/3d-sign-punjab-bar-council.webp" alt="Green and white Punjab Bar Council glass doors"><div><h3>Punjab Bar Council</h3><p>Branded glass entrance</p></div></li>
-        <li><img loading="lazy" src="images/thumbs/3d-sign-coffee-planet.webp" style="object-position:50% 20%" alt="Coffee Planet 3D letters above a shopfront"><div><h3>Coffee Planet</h3><p>3D shopfront letters</p></div></li>
       </ul>
     </div>
   </section>
@@ -307,7 +298,7 @@
         <li><span class="badge"><svg class="line-icon" aria-hidden="true"><use href="#i-bolt"/></svg></span><h3>Fast Delivery</h3><p>Tell us your deadline and we plan the job around it.</p></li>
         <li><span class="badge"><svg class="line-icon" aria-hidden="true"><use href="#i-gem"/></svg></span><h3>Premium Materials</h3><p>Materials chosen to suit your site, indoors or out.</p></li>
         <li><span class="badge"><svg class="line-icon" aria-hidden="true"><use href="#i-design"/></svg></span><h3>Free Design Mockup</h3><p>See how your sign will look before we make it.</p></li>
-        <li><span class="badge"><svg class="line-icon" aria-hidden="true"><use href="#i-pin"/></svg></span><h3>Installation All Over Pakistan</h3><p>Based in Lahore, and we install in other cities too.</p></li>
+        <li><span class="badge"><svg class="line-icon" aria-hidden="true"><use href="#i-pin"/></svg></span><h3>Installation All Over Lahore&nbsp;/ Punjab</h3><p>Based in Lahore, and we install across Punjab too.</p></li>
       </ul>
       <ul class="why">
         <li><h3>One company for the whole job</h3><p>Shop sign, ceiling lights, glass graphics and gifts all come from the same people, so your branding matches throughout.</p></li>
@@ -318,9 +309,10 @@
     </div>
   </section>
 
-  <!-- ===== SAMPLE REVIEWS: replace the text, name and business with real customer reviews,
+  <!-- ===== HIDDEN FOR NOW. To show this section again, delete the word "hidden" from the <section> tag below.
+       SAMPLE REVIEWS: replace the text, name and business with real customer reviews,
        then delete each <p class="sample">…</p> line. ===== -->
-  <section class="section section-navy" id="reviews">
+  <section class="section section-navy" id="reviews" hidden>
     <div class="wrap reviews">
       <div class="reviews-head">
         <h2>What customers say</h2>
@@ -365,6 +357,7 @@
           <p>2nd Floor, Office No. 2,<br>Usman Center, Royal Park,<br>Lahore</p>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Usman%20Center%2C%20Royal%20Park%2C%20Lahore" target="_blank" rel="noopener">Open in Google Maps</a>
         </address>
+        <iframe class="map" title="Map showing Usman Center, Royal Park, Lahore" src="https://maps.google.com/maps?q=Usman%20Center%2C%20Royal%20Park%2C%20Lahore&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
 
       <form class="quote" id="quote" action="https://wa.me/923134093900" method="get" target="_blank" rel="noopener">
