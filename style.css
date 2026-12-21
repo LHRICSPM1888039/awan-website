@@ -92,6 +92,8 @@ button { cursor: pointer; }
 .btn-navy:hover { background: #17347A; }
 .btn-line { border-color: var(--navy); }
 .btn-line:hover { background: var(--navy); color: var(--white); }
+.btn-fb { background: #0B5FCC; color: var(--white); }
+.btn-fb:hover { background: #084A9F; }
 
 /* Header: clear over the hero, solid navy with blur after scrolling */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 20; border-bottom: 1px solid transparent; transition: background-color .25s, border-color .25s, box-shadow .25s; }
@@ -103,6 +105,11 @@ button { cursor: pointer; }
 .nav a:not(.nav-cta)::after { content: ""; position: absolute; inset: auto 0 .2rem; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
 .nav a:hover::after { transform: none; }
 .nav .nav-cta { padding: .55rem 1.2rem; background: var(--gold); color: var(--navy-deep); font-weight: 600; border-radius: 99px; }
+.nav .nav-fb { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -.6rem; padding: 0; }
+.nav-fb::after { display: none; }
+.nav-fb:hover { color: var(--yellow); }
+.nav-fb .icon { width: 24px; height: 24px; }
+.js .nav-fb span { display: none; }
 .menu-btn { display: none; }
 
 /* Hero */
@@ -171,8 +178,6 @@ button { cursor: pointer; }
 .service-wide .service-photo { aspect-ratio: 16/8; }
 .service-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
 .service:hover .service-photo img { transform: scale(1.05); }
-.gift-art { display: grid; place-items: center; background: var(--gold); }
-.gift-art svg { width: 78%; }
 .service-body { position: relative; display: flex; flex-direction: column; flex: 1; align-items: flex-start; padding: 0 1.6rem 1.6rem; }
 .service-body .badge { margin: -29px 0 1.1rem; box-shadow: 0 8px 22px rgba(3,10,28,.4); }
 .service-body p { margin: .5rem 0 1.1rem; }
@@ -246,6 +251,9 @@ button { cursor: pointer; }
 .footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.4rem 2rem; padding-right: 5rem; }
 .footer-logo { width: 230px; height: auto; }
 .footer a { color: var(--white); }
+.footer-fb { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -7px; }
+.footer-fb svg { width: 30px; height: 30px; }
+.footer-fb:hover { color: var(--yellow); }
 
 /* Floating WhatsApp button with a gentle pulse */
 .wa-float {
@@ -284,6 +292,8 @@ button { cursor: pointer; }
   .js .nav.open { display: flex; }
   .js .nav a { padding: .85rem 0; font-size: 1.05rem; border-bottom: 1px solid rgba(255,255,255,.12); }
   .js .nav a::after { display: none; }
+  .js .nav .nav-fb { display: flex; align-items: center; gap: .7rem; width: auto; height: auto; margin: 0; padding: .85rem 0; }
+  .js .nav-fb span { display: inline; }
   .js .nav .nav-cta { margin-top: 1.1rem; text-align: center; border: 0; }
   .clients, .points { grid-template-columns: 1fr 1fr; }
   .split, .contact { grid-template-columns: 1fr; }
@@ -292,7 +302,6 @@ button { cursor: pointer; }
   .service:last-child { grid-column: 1 / -1; }
   .service-wide .service-photo { aspect-ratio: 16/10; }
   .service:last-child .service-photo { aspect-ratio: auto; height: 210px; }
-  .gift-art svg { width: auto; height: 80%; }
 }
 
 /* Phones and upright tablets: photo on top, words below it */
