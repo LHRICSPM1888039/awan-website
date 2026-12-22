@@ -268,11 +268,19 @@ button { cursor: pointer; }
 .wa-float:hover { transform: scale(1.07); }
 
 /* Photo viewer */
-.lightbox { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 1rem; border: 0; background: rgba(7,21,53,.96); color: var(--white); overflow: hidden; }
+.lightbox { --lb-room: 7rem; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 1rem; border: 0; background: rgba(7,21,53,.96); color: var(--white); overflow: hidden; touch-action: pan-y pinch-zoom; }
 .lightbox[open] { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; gap: .5rem; animation: fade .25s; }
 @keyframes fade { from { opacity: 0; } }
 .lightbox figure { grid-column: 2; min-width: 0; text-align: center; }
-.lightbox img { margin: auto; max-height: calc(100vh - 7rem); max-height: calc(100dvh - 7rem); width: auto; border-radius: 10px; }
+/* The frame takes the photo's shape (--lb-ar, set by script.js) before any pixels arrive.
+   The thumbnail shows straight away; the sharp copy fades in over it once loaded. */
+.lb-frame { position: relative; margin: auto; aspect-ratio: var(--lb-ar, 4/3); width: min(100%, var(--lb-w, 1280px), (100vh - var(--lb-room)) * var(--lb-ar, 1.333)); width: min(100%, var(--lb-w, 1280px), (100dvh - var(--lb-room)) * var(--lb-ar, 1.333)); border-radius: 10px; overflow: hidden; background: var(--glass); }
+.lb-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lb-thumb.soft { filter: blur(3px); transform: scale(1.03); }
+.lb-full { opacity: 0; }
+.lb-full.ready { opacity: 1; transition: opacity .15s; }
+.lb-spin { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 3px solid rgba(245,184,0,.25); border-top-color: var(--yellow); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .lightbox figcaption { margin-top: .8rem; font-weight: 600; }
 .lightbox button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--white); color: var(--navy); font-size: 1.7rem; line-height: 1; }
 .lightbox button:hover { background: var(--yellow); }
@@ -346,7 +354,7 @@ button { cursor: pointer; }
   .footer .wrap { flex-direction: column; align-items: flex-start; }
   .lightbox[open] { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; padding: 1rem .8rem; }
   .lightbox figure { grid-column: 1 / -1; grid-row: 1; }
-  .lightbox img { max-height: calc(100vh - 13rem); max-height: calc(100dvh - 13rem); }
+  .lightbox { --lb-room: 13rem; }
   .lb-prev, .lb-next { grid-row: 2; }
   .lb-prev { justify-self: end; }
 }

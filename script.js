@@ -44,17 +44,104 @@ filterBtns.forEach((btn) => btn.addEventListener('click', () => {
 }));
 
 /* Photo viewer: steps through whichever photos the filter is showing */
+/* The gallery thumbnail shows at once (softened if it is small), the sharp copy from
+   images/lightbox fades in when it has loaded, and the next two and previous one load
+   in the background. A spinner appears only if a photo takes longer than 300ms. */
 const lightbox = document.getElementById('lightbox');
+const lbFigure = lightbox.querySelector('figure');
+const lbFrame = document.getElementById('lb-frame');
+const lbThumb = document.getElementById('lb-thumb');
 const lbImg = document.getElementById('lb-img');
+const lbSpin = document.getElementById('lb-spin');
 const lbCap = document.getElementById('lb-cap');
+const phone = window.matchMedia('(max-width: 760px)');
+const preloaded = new Map();
 let current = null;
+let showing = 0;
+let spinTimer = 0;
+
+/* Which files suit this screen, and how wide the photo will be drawn (the same sum as .lb-frame in style.css) */
+function sourcesFor(li) {
+  const img = li.querySelector('img');
+  let files = (img.dataset.lbSrcset || '').split(',').map((s) => s.trim().split(/\s+/))
+    .filter(([url]) => url).map(([url, w]) => ({ url, w: parseInt(w, 10) }));
+  // The width and height attributes give the photo's shape (img.width would give the cropped tile's)
+  const w = parseInt(img.getAttribute('width'), 10);
+  const h = parseInt(img.getAttribute('height'), 10);
+  if (!files.length) files = [{ url: img.currentSrc || img.src, w: img.naturalWidth || w }];
+  files.sort((a, b) => a.w - b.w);
+  const widest = files[files.length - 1].w;
+  if (phone.matches) files = files.slice(0, 1); // phones get the 800px copy
+  const ratio = (w && h) ? w / h : (img.naturalWidth / img.naturalHeight || 4 / 3);
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const room = parseFloat(getComputedStyle(lightbox).getPropertyValue('--lb-room')) * rem;
+  const drawn = Math.round(Math.min(lbFigure.clientWidth || window.innerWidth, widest, (window.innerHeight - room) * ratio));
+  return {
+    srcset: files.map((f) => `${f.url} ${f.w}w`).join(', '),
+    sizes: `${drawn}px`,
+    src: files[files.length - 1].url,
+    ratio,
+    widest,
+    drawn,
+  };
+}
+function setSources(target, s) {
+  target.sizes = s.sizes;
+  target.srcset = s.srcset;
+  target.src = s.src;
+}
+function preload(li) {
+  const s = sourcesFor(li);
+  const key = `${s.srcset}|${s.sizes}`;
+  if (preloaded.has(key)) return;
+  const im = new Image();
+  im.fetchPriority = 'low';
+  setSources(im, s);
+  im.decode().catch(() => {});
+  preloaded.set(key, im); // keeps the request alive
+}
 
 function show(li) {
   const img = li.querySelector('img');
+  const s = sourcesFor(li);
+  const ticket = ++showing;
   current = li;
-  lbImg.src = img.dataset.full || img.src;
-  lbImg.alt = img.alt;
+  clearTimeout(spinTimer);
+  lbSpin.hidden = true;
+  lbFrame.style.setProperty('--lb-ar', s.ratio);
+  lbFrame.style.setProperty('--lb-w', `${s.widest}px`);
   lbCap.textContent = li.querySelector('span').textContent;
+
+  // The thumbnail is already in memory, so it appears straight away
+  const thumbReady = img.complete && img.naturalWidth > 0;
+  lbThumb.hidden = !thumbReady;
+  if (thumbReady) {
+    lbThumb.src = img.currentSrc || img.src;
+    lbThumb.classList.toggle('soft', img.naturalWidth < s.drawn * (window.devicePixelRatio || 1) * 0.75);
+  }
+
+  lbImg.classList.remove('ready');
+  lbImg.alt = img.alt;
+  lbImg.fetchPriority = 'high';
+  setSources(lbImg, s);
+  const reveal = () => {
+    if (ticket !== showing) return;
+    clearTimeout(spinTimer);
+    lbSpin.hidden = true;
+    lbImg.classList.add('ready');
+  };
+  lbImg.decode().then(reveal, () => {
+    if (lbImg.complete && lbImg.naturalWidth) reveal();
+    else if (ticket === showing) { clearTimeout(spinTimer); lbSpin.hidden = true; }
+  });
+  spinTimer = setTimeout(() => { if (ticket === showing) lbSpin.hidden = false; }, 300);
+
+  const visible = items.filter((x) => !x.hidden);
+  const at = visible.indexOf(li);
+  [1, 2, -1].forEach((by) => {
+    const next = visible[(at + by + visible.length) % visible.length];
+    if (next !== li) preload(next);
+  });
 }
 function step(by) {
   const visible = items.filter((li) => !li.hidden);
@@ -62,9 +149,14 @@ function step(by) {
 }
 
 items.forEach((li) => li.querySelector('button').addEventListener('click', () => {
+  lightbox.showModal(); // open first so the frame can be measured
   show(li);
-  lightbox.showModal();
 }));
+lightbox.addEventListener('close', () => {
+  showing++;
+  clearTimeout(spinTimer);
+  lbSpin.hidden = true;
+});
 lightbox.querySelector('.lb-close').addEventListener('click', () => lightbox.close());
 lightbox.querySelector('.lb-prev').addEventListener('click', () => step(-1));
 lightbox.querySelector('.lb-next').addEventListener('click', () => step(1));
@@ -72,9 +164,27 @@ lightbox.addEventListener('click', (e) => {
   if (e.target === lightbox || e.target.tagName === 'FIGURE') lightbox.close();
 });
 lightbox.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowLeft') step(-1);
-  if (e.key === 'ArrowRight') step(1);
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
 });
+
+/* Swipe left or right on touch screens (one finger, mostly sideways, not while zoomed in) */
+let touchX = null;
+let touchY = 0;
+lightbox.addEventListener('touchstart', (e) => {
+  touchX = e.touches.length === 1 ? e.touches[0].clientX : null;
+  touchY = e.touches.length === 1 ? e.touches[0].clientY : 0;
+}, { passive: true });
+lightbox.addEventListener('touchend', (e) => {
+  if (touchX === null || e.touches.length) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  const dy = e.changedTouches[0].clientY - touchY;
+  touchX = null;
+  if (window.visualViewport && window.visualViewport.scale > 1.01) return;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+}, { passive: true });
+lightbox.addEventListener('touchcancel', () => { touchX = null; }, { passive: true });
 
 /* Hero slideshow */
 const SLIDE_TIME = 6000;
